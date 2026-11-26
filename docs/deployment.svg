@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="980" height="560" fill="#ffffff"/>
+  <text x="24" y="34" font-size="18" font-weight="700" fill="#0f172a">Lumen Hair Studio — how a booking request travels</text>
+  <text x="24" y="54" fill="#475569">Agentplace agent collects the request; the intake service validates it, refuses duplicates and is the source of truth.</text>
+
+  <!-- zones -->
+  <rect x="20" y="78" width="190" height="400" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="36" y="100" font-weight="700" fill="#334155">Customer</text>
+  <rect x="230" y="78" width="330" height="400" rx="12" fill="#eef2ff" stroke="#a5b4fc"/>
+  <text x="246" y="100" font-weight="700" fill="#3730a3">Agentplace (hosted)</text>
+  <rect x="580" y="78" width="380" height="400" rx="12" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="596" y="100" font-weight="700" fill="#065f46">My code — intake service (FastAPI, Docker)</text>
+
+  <!-- customer -->
+  <rect x="40" y="130" width="150" height="70" rx="10" fill="#fff" stroke="#94a3b8"/>
+  <text x="115" y="160" text-anchor="middle" font-weight="600">Web chat / voice</text>
+  <text x="115" y="180" text-anchor="middle" fill="#475569">published agent URL</text>
+
+  <!-- agent -->
+  <rect x="250" y="120" width="290" height="96" rx="10" fill="#fff" stroke="#6366f1"/>
+  <text x="395" y="144" text-anchor="middle" font-weight="600">Booking agent (Luna model)</text>
+  <text x="395" y="164" text-anchor="middle" fill="#475569">shows the 5 services, asks for name,</text>
+  <text x="395" y="182" text-anchor="middle" fill="#475569">phone or email, preferred time;</text>
+  <text x="395" y="200" text-anchor="middle" fill="#475569">confirms the summary before submitting</text>
+
+  <rect x="250" y="246" width="290" height="96" rx="10" fill="#fff" stroke="#6366f1"/>
+  <text x="395" y="270" text-anchor="middle" font-weight="600">Tool: submit_booking_request</text>
+  <text x="395" y="290" text-anchor="middle" fill="#475569">POST /v1/requests · Bearer key (secret)</text>
+  <text x="395" y="308" text-anchor="middle" fill="#475569">Idempotency-Key = conversation id + slot</text>
+  <text x="395" y="326" text-anchor="middle" fill="#475569">retry ×2 on timeout/5xx with the same key</text>
+
+  <rect x="250" y="372" width="290" height="88" rx="10" fill="#fff" stroke="#6366f1"/>
+  <text x="395" y="396" text-anchor="middle" font-weight="600">Reply rules</text>
+  <text x="395" y="416" text-anchor="middle" fill="#475569">201/200 → “received”, give request id</text>
+  <text x="395" y="434" text-anchor="middle" fill="#475569">422 → ask only for the listed fields</text>
+  <text x="395" y="452" text-anchor="middle" fill="#475569">409 → offer the returned alternatives</text>
+
+  <!-- service -->
+  <rect x="600" y="120" width="340" height="56" rx="10" fill="#fff" stroke="#10b981"/>
+  <text x="770" y="143" text-anchor="middle" font-weight="600">GET /v1/services</text>
+  <text x="770" y="162" text-anchor="middle" fill="#475569">catalog + live availability, hours, timezone</text>
+
+  <rect x="600" y="200" width="340" height="150" rx="10" fill="#fff" stroke="#10b981"/>
+  <text x="770" y="223" text-anchor="middle" font-weight="600">POST /v1/requests</text>
+  <text x="614" y="248" font-size="12" fill="#0f172a">1  validate all fields at once → 422 + field list</text>
+  <text x="614" y="270" font-size="12" fill="#0f172a">2  service unavailable → 409 + alternatives</text>
+  <text x="614" y="292" font-size="12" fill="#0f172a">3  same Idempotency-Key → 200, same request</text>
+  <text x="614" y="314" font-size="12" fill="#0f172a">4  same customer + service + slot → 200, same</text>
+  <text x="614" y="336" font-size="12" fill="#0f172a">5  otherwise insert → 201 req_…</text>
+
+  <rect x="600" y="372" width="160" height="88" rx="10" fill="#fff" stroke="#10b981"/>
+  <text x="680" y="398" text-anchor="middle" font-weight="600">SQLite (WAL)</text>
+  <text x="680" y="418" text-anchor="middle" fill="#475569">UNIQUE key</text>
+  <text x="680" y="436" text-anchor="middle" fill="#475569">UNIQUE fingerprint</text>
+  <text x="680" y="454" text-anchor="middle" fill="#475569">race-safe</text>
+
+  <rect x="780" y="372" width="160" height="88" rx="10" fill="#fff" stroke="#10b981"/>
+  <text x="860" y="398" text-anchor="middle" font-weight="600">JSON logs</text>
+  <text x="860" y="418" text-anchor="middle" fill="#475569">outcome, latency,</text>
+  <text x="860" y="436" text-anchor="middle" fill="#475569">hashed key,</text>
+  <text x="860" y="454" text-anchor="middle" fill="#475569">masked contact</text>
+
+  <!-- arrows -->
+  <line x1="190" y1="165" x2="248" y2="165" stroke="#334155" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#a)"/>
+  <line x1="540" y1="148" x2="598" y2="148" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="395" y1="216" x2="395" y2="244" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="540" y1="290" x2="598" y2="275" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+  <path d="M600,330 C570,360 560,400 542,410" fill="none" stroke="#334155" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <line x1="700" y1="350" x2="690" y2="370" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="840" y1="350" x2="850" y2="370" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <text x="24" y="510" fill="#334155" font-weight="600">Why duplicates can't happen:</text>
+  <text x="24" y="530" font-size="11.5" fill="#475569">the agent's retries reuse one Idempotency-Key, and if the model resubmits later with a new key, the fingerprint (service + normalized phone/email + slot)</text>
+  <text x="24" y="548" font-size="11.5" fill="#475569">still matches. Both are UNIQUE in the database, so concurrent retries collapse into one row; the loser of the race reads the winner's request back.</text>
+</svg>
